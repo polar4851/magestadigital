@@ -14,10 +14,10 @@
   --ink:#f5f2ff;
   --muted:#b3aec8;
   --subtle:#817b9b;
-  --line:rgba(185,166,255,.17);
-  --purple:#8057d6;
-  --purple-light:#a58af0;
-  --blue:#4e83e6;
+  --line:rgba(130,51,255,.2);
+  --purple:#8233FF;
+  --purple-light:#8233FF;
+  --blue:#16C8F2;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
@@ -44,7 +44,7 @@ img{display:block;max-width:100%}
 .hero-meta,.hero-foot,.section-label{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.16em;font-weight:700;color:var(--subtle)}
 .hero-meta{padding:12px 0 17px;border-bottom:1px solid var(--line)}
 .availability{display:flex;align-items:center;gap:9px}
-.availability i{width:6px;height:6px;border-radius:50%;background:var(--purple-light);box-shadow:0 0 0 4px rgba(128,87,214,.14)}
+.availability i{width:6px;height:6px;border-radius:50%;background:var(--purple-light);box-shadow:0 0 0 4px rgba(130,51,255,.14)}
 .hero-layout{min-height:590px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px;padding:45px 0 50px}
 .eyebrow{font-size:10px;letter-spacing:.2em;font-weight:700;color:var(--purple-light);margin:0 0 24px}
 .hero h1,.intro-content h2,.services-intro h2,.process-heading h2,.contact-inner h2{font-family:'Manrope',sans-serif;font-weight:600;letter-spacing:-.085em;line-height:.98;margin:0}
@@ -57,18 +57,18 @@ img{display:block;max-width:100%}
 .secondary-link,.inline-link{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:#bcb5d1;transition:color .2s}
 .secondary-link:hover,.inline-link:hover{color:var(--purple-light)}
 .hero-art{height:490px;position:relative;display:grid;place-items:center;isolation:isolate}
-.hero-art:before{content:"";position:absolute;width:72%;height:72%;border-radius:48% 52% 58% 42% / 49% 44% 56% 51%;background:linear-gradient(140deg,rgba(128,87,214,.22),rgba(78,131,230,.13));filter:blur(1px);z-index:-2;transform:rotate(-18deg)}
-.orbit{position:absolute;border:1px solid rgba(165,138,240,.35);border-radius:50%;transform:rotate(-28deg)}
+.hero-art:before{content:"";position:absolute;width:72%;height:72%;border-radius:48% 52% 58% 42% / 49% 44% 56% 51%;background:linear-gradient(140deg,rgba(130,51,255,.22),rgba(22,200,242,.13));filter:blur(1px);z-index:-2;transform:rotate(-18deg)}
+.orbit{position:absolute;border:1px solid rgba(130,51,255,.35);border-radius:50%;transform:rotate(-28deg)}
 .orbit-one{width:88%;height:54%}
-.orbit-two{width:72%;height:82%;transform:rotate(38deg);border-color:rgba(78,131,230,.36)}
-.orbit-three{width:100%;height:38%;transform:rotate(55deg);border-color:rgba(165,138,240,.18)}
-.art-core{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#9c7be9 0,#6844bd 43%,#30215d 100%);box-shadow:0 25px 90px rgba(80,48,150,.3),inset 0 1px 1px rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg)}
+.orbit-two{width:72%;height:82%;transform:rotate(38deg);border-color:rgba(22,200,242,.36)}
+.orbit-three{width:100%;height:38%;transform:rotate(55deg);border-color:rgba(130,51,255,.18)}
+.art-core{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#8233FF 0,#6844bd 43%,#30215d 100%);box-shadow:0 25px 90px rgba(75,30,150,.3),inset 0 1px 1px rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg)}
 .art-core span{font-family:'Playfair Display',serif;font-size:128px;line-height:.85;color:#fff}
 .art-core small{font-size:7px;letter-spacing:.22em;color:#e7ddff;margin-top:14px}
 .art-caption{position:absolute;font-size:8px;line-height:1.7;letter-spacing:.2em;font-weight:700;color:#aaa1c9}
 .art-caption-top{top:13%;right:1%}
-.art-caption-bottom{bottom:12%;left:5%;color:#6e9ce9}
-.art-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 8px rgba(78,131,230,.1)}
+.art-caption-bottom{bottom:12%;left:5%;color:#16C8F2}
+.art-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 8px rgba(22,200,242,.1)}
 .dot-one{top:18%;left:16%}
 .dot-two{bottom:18%;right:13%;width:8px;height:8px;background:var(--purple-light)}
 .hero-foot{padding:16px 0 18px;border-top:1px solid var(--line);color:#827b9c}
@@ -82,13 +82,13 @@ img{display:block;max-width:100%}
 .intro-copy{max-width:440px}
 .intro-lead{font-size:20px;line-height:1.55;color:#e7e2f4;margin:0 0 20px}
 .intro-copy>p:not(.intro-lead){font-size:13px;line-height:1.9;color:var(--muted);margin:0 0 25px}
-.inline-link{color:var(--purple-light);border-bottom:1px solid rgba(165,138,240,.35);padding-bottom:8px}
+.inline-link{color:var(--purple-light);border-bottom:1px solid rgba(130,51,255,.35);padding-bottom:8px}
 .intro-signature{display:flex;align-items:center;justify-content:center;gap:25px;color:#b9b1d0;font-size:9px;letter-spacing:.2em;border-top:1px solid var(--line);padding-top:23px}
 .intro-signature b{font-size:13px;font-weight:400;color:var(--blue)}
 
 /* Services */
 .services-section{position:relative;background:#131024;overflow:hidden}
-.services-section:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;right:-270px;top:20px;border:1px solid rgba(128,87,214,.15);box-shadow:0 0 0 45px rgba(128,87,214,.025),0 0 0 90px rgba(128,87,214,.02);pointer-events:none}
+.services-section:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;right:-270px;top:20px;border:1px solid rgba(130,51,255,.15);box-shadow:0 0 0 45px rgba(130,51,255,.025),0 0 0 90px rgba(130,51,255,.02);pointer-events:none}
 .services-wrap{position:relative;padding-top:95px;padding-bottom:110px}
 .services-intro{display:flex;align-items:end;justify-content:space-between;gap:50px;padding:52px 0 56px}
 .services-intro h2{font-size:clamp(54px,6.5vw,82px)}
@@ -117,14 +117,14 @@ img{display:block;max-width:100%}
 
 /* Contact */
 .contact-section{position:relative;overflow:hidden;background:#17122b;padding:100px 0 95px}
-.contact-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 45%,rgba(78,131,230,.13),transparent 38%),radial-gradient(ellipse at 15% 100%,rgba(128,87,214,.16),transparent 42%);pointer-events:none}
-.contact-orb{position:absolute;width:420px;height:420px;right:7%;top:50%;transform:translateY(-50%);border:1px solid rgba(165,138,240,.18);border-radius:46% 54% 60% 40% / 48% 44% 56% 52%;box-shadow:0 0 0 35px rgba(128,87,214,.025),0 0 0 70px rgba(78,131,230,.025);pointer-events:none}
+.contact-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 45%,rgba(22,200,242,.13),transparent 38%),radial-gradient(ellipse at 15% 100%,rgba(130,51,255,.16),transparent 42%);pointer-events:none}
+.contact-orb{position:absolute;width:420px;height:420px;right:7%;top:50%;transform:translateY(-50%);border:1px solid rgba(130,51,255,.18);border-radius:46% 54% 60% 40% / 48% 44% 56% 52%;box-shadow:0 0 0 35px rgba(130,51,255,.025),0 0 0 70px rgba(22,200,242,.025);pointer-events:none}
 .contact-inner{position:relative}
 .contact-inner h2{font-size:clamp(62px,8vw,105px);margin:0 0 42px}
 .contact-inner h2 em{color:#a58af0}
 .contact-bottom{display:flex;align-items:center;justify-content:space-between;gap:35px;border-top:1px solid var(--line);padding-top:23px}
 .contact-bottom p{font-size:13px;line-height:1.8;color:#b8b0ce;max-width:390px;margin:0}
-.contact-link{border-color:#8e70dd;white-space:nowrap}
+.contact-link{border-color:#8233FF;white-space:nowrap}
 
 /* Footer */
 .site-footer{background:#0a0913}
@@ -143,7 +143,7 @@ img{display:block;max-width:100%}
 .footer-bottom a{color:#a8a0bf;transition:color .2s}
 .footer-bottom a:hover{color:var(--purple-light)}
 .whatsapp-float{position:fixed;right:25px;bottom:25px;z-index:40;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--purple);color:white;box-shadow:0 8px 30px rgba(70,42,135,.35);transition:transform .2s,background .2s}
-.whatsapp-float:hover{transform:translateY(-4px);background:#6944bd}
+.whatsapp-float:hover{transform:translateY(-4px);background:#6925d9}
 
 @media(max-width:900px){
   .section-wrap,.header-inner{width:calc(100% - 56px)}
