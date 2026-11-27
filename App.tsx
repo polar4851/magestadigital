@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
+import './index.css';
 import {
-  ArrowUpRight, ArrowRight, Menu, X, Instagram, MessageCircle,
-  PenTool, Layers3, Megaphone, Camera, ChartNoAxesCombined,
+  ArrowUpRight, Menu, X, MessageCircle,
+  PenTool, Layers3, Camera, ChartNoAxesCombined,
   ArrowDownRight, MoveUpRight
 } from 'lucide-react';
 import { WHATSAPP_LINK, INSTAGRAM_LINK } from './constants';
