@@ -1,103 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Magestà Digital | Social Media & Design</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              serif: ['Playfair Display', 'serif'],
-            },
-            colors: {
-              brand: {
-                cyan: '#16C8F2',
-                purple: '#8233FF',
-              },
-              slate: {
-                850: '#151e2e',
-                900: '#0f172a',
-                950: '#020617', // Deep background
-              }
-            },
-            backgroundImage: {
-              'gradient-brand': 'linear-gradient(to right, #16C8F2, #8233FF)',
-            }
-          }
-        }
-      }
-    </script>
-    <style>
-      html { scroll-behavior: smooth; }
-      body { background-color: #020617; overflow-x: hidden; }
-      
-      .text-gradient {
-        background: linear-gradient(to right, #16C8F2, #8233FF);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      /* Clean Panel - Performance Optimized (No Blur) */
-      .clean-panel {
-        background: rgba(15, 23, 42, 0.85); /* Slate 900 with opacity */
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-      }
-      
-      .clean-panel:hover {
-        border-color: rgba(22, 200, 242, 0.3);
-        background: rgba(15, 23, 42, 0.95);
-        transform: translateY(-2px);
-        transition: all 0.3s ease;
-      }
-
-      /* Clean Button - Professional look */
-      .btn-primary {
-        background: linear-gradient(to right, #16C8F2, #8233FF);
-        color: white;
-        transition: filter 0.3s ease, transform 0.2s ease;
-      }
-
-      .btn-primary:hover {
-        filter: brightness(1.1);
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(130, 51, 255, 0.3);
-      }
-
-      .btn-outline {
-        background: transparent;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: #cbd5e1;
-        transition: all 0.3s ease;
-      }
-
-      .btn-outline:hover {
-        border-color: #16C8F2;
-        color: #16C8F2;
-        background: rgba(22, 200, 242, 0.05);
-      }
-
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
-  <body class="bg-slate-950 text-white antialiased selection:bg-brand-purple selection:text-white">
+    <meta name="theme-color" content="#f3f1eb" />
+    <meta name="description" content="Magestà Digital — estratégia, design e marketing para marcas que querem construir uma presença marcante." />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <title>Magestà Digital — Estratégia, design e presença de marca</title>
+  </head>
+  <body>
     <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>
