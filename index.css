@@ -62,7 +62,7 @@ img{display:block;max-width:100%}
 .orbit-one{width:88%;height:54%}
 .orbit-two{width:72%;height:82%;transform:rotate(38deg);border-color:rgba(22,200,242,.36)}
 .orbit-three{width:100%;height:38%;transform:rotate(55deg);border-color:rgba(130,51,255,.18)}
-.art-core{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#8233FF 0,#6844bd 43%,#30215d 100%);box-shadow:0 25px 90px rgba(75,30,150,.3),inset 0 1px 1px rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg)}
+.art-core{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#8233FF 0,#8233FF 43%,#30215d 100%);box-shadow:0 25px 90px rgba(75,30,150,.3),inset 0 1px 1px rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg)}
 .art-core span{font-family:'Playfair Display',serif;font-size:128px;line-height:.85;color:#fff}
 .art-core small{font-size:7px;letter-spacing:.22em;color:#e7ddff;margin-top:14px}
 .art-caption{position:absolute;font-size:8px;line-height:1.7;letter-spacing:.2em;font-weight:700;color:#aaa1c9}
@@ -121,7 +121,7 @@ img{display:block;max-width:100%}
 .contact-orb{position:absolute;width:420px;height:420px;right:7%;top:50%;transform:translateY(-50%);border:1px solid rgba(130,51,255,.18);border-radius:46% 54% 60% 40% / 48% 44% 56% 52%;box-shadow:0 0 0 35px rgba(130,51,255,.025),0 0 0 70px rgba(22,200,242,.025);pointer-events:none}
 .contact-inner{position:relative}
 .contact-inner h2{font-size:clamp(62px,8vw,105px);margin:0 0 42px}
-.contact-inner h2 em{color:#a58af0}
+.contact-inner h2 em{color:#8233FF}
 .contact-bottom{display:flex;align-items:center;justify-content:space-between;gap:35px;border-top:1px solid var(--line);padding-top:23px}
 .contact-bottom p{font-size:13px;line-height:1.8;color:#b8b0ce;max-width:390px;margin:0}
 .contact-link{border-color:#8233FF;white-space:nowrap}
@@ -143,7 +143,7 @@ img{display:block;max-width:100%}
 .footer-bottom a{color:#a8a0bf;transition:color .2s}
 .footer-bottom a:hover{color:var(--purple-light)}
 .whatsapp-float{position:fixed;right:25px;bottom:25px;z-index:40;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--purple);color:white;box-shadow:0 8px 30px rgba(70,42,135,.35);transition:transform .2s,background .2s}
-.whatsapp-float:hover{transform:translateY(-4px);background:#6925d9}
+.whatsapp-float:hover{transform:translateY(-4px);background:#8233FF}
 
 @media(max-width:900px){
   .section-wrap,.header-inner{width:calc(100% - 56px)}
