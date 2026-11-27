@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './index.css';
+import logo from './logo.svg';
 import { ArrowDown, ArrowUpRight, Menu, X, MessageCircle } from 'lucide-react';
 import { WHATSAPP_LINK, INSTAGRAM_LINK } from './constants';
 
@@ -19,7 +20,7 @@ export default function App() {
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#inicio" aria-label="Magestà Digital, início" onClick={closeMenu}>
-            <img src="/logo.svg" alt="Magestà Digital" />
+            <img src={logo} alt="Magestà Digital" />
           </a>
           <button className="menu-toggle" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -121,7 +122,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="section-wrap">
           <div className="footer-main">
-            <div className="footer-brand"><img src="/logo.svg" alt="Magestà Digital" /><p>Estratégia e criação<br />para marcas com presença.</p></div>
+            <div className="footer-brand"><img src={logo} alt="Magestà Digital" /><p>Estratégia e criação<br />para marcas com presença.</p></div>
             <div className="footer-links"><span>EXPLORE</span><a href="#agencia">A agência</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a></div>
             <div className="footer-links"><span>CONTATO</span><a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={14} /></a><a href="mailto:magestadigital@gmail.com">magestadigital@gmail.com</a><a href={INSTAGRAM_LINK} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={14} /></a></div>
             <div className="footer-note"><span>TOCANTINS · BRASIL</span><strong>Ideias em<br /><em>movimento.</em></strong></div>
