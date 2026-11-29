@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './index.css';
 import logo from './logo.svg';
 import { ArrowDown, ArrowUpRight, Menu, X, MessageCircle } from 'lucide-react';
@@ -14,6 +14,30 @@ const services = [
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    document.body.classList.add('motion-ready');
+    const elements = document.querySelectorAll(
+      '.hero-copy, .hero-art, .intro-content, .intro-signature, .services-intro, .service-item, .process-heading, .process-list article, .contact-inner > *'
+    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    elements.forEach((element) => observer.observe(element));
+    return () => {
+      observer.disconnect();
+      document.body.classList.remove('motion-ready');
+    };
+  }, []);
 
   return (
     <div className="site-shell">
