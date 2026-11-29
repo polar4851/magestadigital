@@ -222,3 +222,65 @@ img{display:block;max-width:100%}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Motion: subtle, GPU-friendly and respectful of reduced-motion settings */
+body.motion-ready .hero-copy,
+body.motion-ready .hero-art,
+body.motion-ready .intro-content,
+body.motion-ready .intro-signature,
+body.motion-ready .services-intro,
+body.motion-ready .service-item,
+body.motion-ready .process-heading,
+body.motion-ready .process-list article,
+body.motion-ready .contact-inner > * {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.7,.2,1);
+}
+body.motion-ready .hero-art { transform: translate3d(0, 12px, 0) scale(.985); }
+body.motion-ready .is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.hero-copy { animation: hero-enter 800ms cubic-bezier(.2,.7,.2,1) both; }
+.hero-art { animation: hero-enter 950ms cubic-bezier(.2,.7,.2,1) both; }
+.art-core { animation: core-drift 7s ease-in-out 1s infinite; }
+.orbit-one { animation: orbit-drift 22s ease-in-out infinite alternate; }
+.orbit-two { animation: orbit-drift-reverse 27s ease-in-out infinite alternate; }
+.orbit-three { animation: orbit-drift 32s ease-in-out infinite alternate; }
+.service-item { transition: padding 250ms ease, background-color 250ms ease; }
+.service-item:hover { background-color: rgba(130,51,255,.025); }
+@keyframes hero-enter {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes core-drift {
+  0%, 100% { transform: translate3d(0,0,0) rotate(-9deg); }
+  50% { transform: translate3d(0,-8px,0) rotate(-6deg); }
+}
+@keyframes orbit-drift {
+  from { transform: rotate(-28deg) scale(1); }
+  to { transform: rotate(-22deg) scale(1.025); }
+}
+@keyframes orbit-drift-reverse {
+  from { transform: rotate(38deg) scale(1); }
+  to { transform: rotate(31deg) scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy, .hero-art, .art-core, .orbit-one, .orbit-two, .orbit-three {
+    animation: none !important;
+  }
+  body.motion-ready .hero-copy,
+  body.motion-ready .hero-art,
+  body.motion-ready .intro-content,
+  body.motion-ready .intro-signature,
+  body.motion-ready .services-intro,
+  body.motion-ready .service-item,
+  body.motion-ready .process-heading,
+  body.motion-ready .process-list article,
+  body.motion-ready .contact-inner > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
