@@ -1028,3 +1028,21 @@ body.motion-ready .is-visible {
   .intro-emblem, .intro-copyline { animation: none !important; }
   .intro-copyline-one { opacity: 1; }
 }
+
+/* Keep every story beat anchored to the same optical center */
+.intro-copyline { top: 50%; }
+@keyframes story-line-one {
+  0%, 24% { opacity: 0; transform: translateY(calc(-50% + 20px)); filter: blur(5px); }
+  30%, 49% { opacity: 1; transform: translateY(-50%); filter: blur(0); }
+  57%, 100% { opacity: 0; transform: translateY(calc(-50% - 16px)); filter: blur(4px); }
+}
+@keyframes story-line-two {
+  0%, 48% { opacity: 0; transform: translateY(calc(-50% + 22px)); filter: blur(6px); }
+  56%, 78% { opacity: 1; transform: translateY(-50%); filter: blur(0); }
+  87%, 100% { opacity: 0; transform: translateY(calc(-50% - 14px)); filter: blur(4px); }
+}
+@keyframes story-line-three {
+  0%, 76% { opacity: 0; transform: translateY(calc(-50% + 18px)); filter: blur(5px); }
+  84%, 96% { opacity: 1; transform: translateY(-50%); filter: blur(0); }
+  100% { opacity: 0; transform: translateY(calc(-50% - 8px)); }
+}
