@@ -23,8 +23,8 @@ export default function App() {
       return;
     }
 
-    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 6800);
-    const removeTimer = window.setTimeout(() => setIntroVisible(false), 7420);
+    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 6000);
+    const removeTimer = window.setTimeout(() => setIntroVisible(false), 6620);
 
     return () => {
       window.clearTimeout(leaveTimer);
