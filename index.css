@@ -1411,8 +1411,8 @@ body.motion-ready .is-visible {
 /* Original Magestà symbol inside the orbital core */
 .art-core .art-core-logo {
   display: block;
-  width: 116px;
-  height: 124px;
+  width: 132px;
+  height: 146px;
   max-width: 62%;
   object-fit: contain;
   opacity: 1;
@@ -1422,14 +1422,14 @@ body.motion-ready .is-visible {
 
 @media (max-width: 900px) {
   .art-core .art-core-logo {
-    width: 96px;
-    height: 103px;
+    width: 108px;
+    height: 120px;
   }
 }
 
 @media (max-width: 640px) {
   .art-core .art-core-logo {
-    width: 82px;
-    height: 88px;
+    width: 92px;
+    height: 102px;
   }
 }
