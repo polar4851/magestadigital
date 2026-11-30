@@ -113,7 +113,8 @@ export default function App() {
           </div>
 
           <button className="intro-skip" onClick={skipIntro}>
-            PULAR INTRO <span aria-hidden="true">↗</span>
+            <span className="intro-skip-label">Pular intro</span>
+            <span className="intro-skip-icon" aria-hidden="true"><ArrowUpRight size={13} strokeWidth={1.8} /></span>
           </button>
         </section>
       )}
