@@ -1118,3 +1118,129 @@ body.motion-ready .is-visible {
   .intro-emblem { opacity: 1; animation: none !important; }
   .intro-copyline-main { opacity: 1; animation: none !important; transform: translateY(-50%); }
 }
+
+
+/* Intro repair: deterministic phases, original SVG always rendered without filters */
+.brand-intro {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: #fff !important;
+  color: #211a35;
+  perspective: none;
+  transform: none;
+}
+.brand-intro .intro-grid { display: none !important; }
+.brand-intro .intro-story {
+  width: min(960px, calc(100% - 44px));
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  text-align: center;
+}
+.brand-intro .intro-emblem {
+  display: block;
+  position: relative;
+  width: min(76vw, 520px);
+  aspect-ratio: auto;
+  margin: 0;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  animation: none !important;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.brand-intro .intro-emblem::before,
+.brand-intro .intro-emblem::after,
+.brand-intro .intro-emblem-glint { display: none !important; }
+.brand-intro .intro-emblem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 30vh;
+  object-fit: contain;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  backface-visibility: visible;
+}
+.brand-intro .intro-copyline-main {
+  position: static;
+  inset: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(12px);
+  filter: none;
+  animation: none !important;
+  pointer-events: none;
+  transition: opacity .55s ease, transform .55s ease;
+}
+.brand-intro.phase-logo .intro-emblem { opacity: 1; transform: none; }
+.brand-intro.phase-logo .intro-copyline-main { opacity: 0; transform: translateY(12px); }
+.brand-intro.phase-story .intro-emblem { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.brand-intro.phase-story .intro-copyline-main { opacity: 1; transform: none; pointer-events: auto; }
+.brand-intro .intro-copyline-main .intro-kicker {
+  color: #81788f;
+  font-size: 9px;
+  letter-spacing: .22em;
+}
+.brand-intro .intro-copyline-main h2 {
+  margin: 0;
+  color: #211a35;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -.075em;
+}
+.brand-intro .intro-copyline-main h2 em { color: #8233FF; font-style: normal; }
+.brand-intro .intro-studio-line {
+  max-width: 620px;
+  margin: 0;
+  color: #3d3450;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+.brand-intro .intro-copyline-main .intro-explain {
+  max-width: 590px;
+  color: #706981;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.brand-intro .intro-copyline-main .intro-pillars { margin-top: 5px; }
+.brand-intro .intro-progress {
+  bottom: 9%;
+  width: min(230px, 38vw);
+  height: 2px;
+  background: rgba(38,25,62,.1);
+}
+.brand-intro .intro-progress span {
+  animation: intro-progress 12.2s linear forwards !important;
+}
+.brand-intro .intro-skip { color: #81778f; }
+.brand-intro .intro-skip:hover { color: #241737; }
+.brand-intro.is-leaving { animation: intro-exit .7s ease forwards !important; }
+.brand-intro.is-leaving .intro-story { animation: none !important; }
+@media (max-width: 600px) {
+  .brand-intro .intro-story { width: calc(100% - 36px); gap: 24px; }
+  .brand-intro .intro-emblem { width: min(86vw, 420px); }
+  .brand-intro .intro-emblem img { max-height: 24vh; }
+  .brand-intro .intro-copyline-main { gap: 16px; }
+  .brand-intro .intro-copyline-main .intro-kicker { font-size: 7px; letter-spacing: .13em; }
+  .brand-intro .intro-copyline-main h2 { font-size: clamp(40px, 11vw, 54px); }
+  .brand-intro .intro-studio-line { max-width: 350px; font-size: 16px; }
+  .brand-intro .intro-copyline-main .intro-explain { max-width: 340px; font-size: 12px; }
+  .brand-intro .intro-copyline-main .intro-pillars { gap: 9px; font-size: 8px; letter-spacing: .09em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro .intro-emblem,
+  .brand-intro .intro-copyline-main,
+  .brand-intro .intro-progress span { transition: none !important; animation: none !important; }
+}
