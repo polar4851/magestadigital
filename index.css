@@ -246,8 +246,6 @@ body.motion-ready .intro-content,
 body.motion-ready .intro-signature,
 body.motion-ready .services-intro,
 body.motion-ready .service-item,
-body.motion-ready .process-heading,
-body.motion-ready .process-list article,
 body.motion-ready .contact-inner > * {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
@@ -292,8 +290,6 @@ body.motion-ready .is-visible {
   body.motion-ready .intro-signature,
   body.motion-ready .services-intro,
   body.motion-ready .service-item,
-  body.motion-ready .process-heading,
-  body.motion-ready .process-list article,
   body.motion-ready .contact-inner > * {
     opacity: 1 !important;
     transform: none !important;
@@ -1402,4 +1398,15 @@ body.motion-ready .is-visible {
     grid-template-columns: 24px 1fr;
     gap: 9px;
   }
+}
+
+
+/* The process section stays visible; no scroll observer is required. */
+.process-section .process-heading,
+.process-section .process-list,
+.process-section .process-step,
+.process-section .process-footer-note {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
 }
