@@ -245,15 +245,78 @@ export default function App() {
         </section>
 
         <section className="process-section section-wrap" id="processo">
-          <div className="section-label"><span>03 / NOSSO PROCESSO</span><span>CLAREZA EM CADA ETAPA</span></div>
+          <div className="section-label"><span>03 / NOSSO PROCESSO</span><span>DO PRIMEIRO CONTATO À EVOLUÇÃO</span></div>
           <div className="process-layout">
-            <div className="process-heading"><p className="eyebrow">DO PLANEJAMENTO À ENTREGA</p><h2>Trabalho criativo.<br /><em>Processo claro.</em></h2></div>
-            <div className="process-list">
-              <article><span>01</span><div><h3>Entender</h3><p>Conhecemos o negócio, o público e o desafio que precisa ser resolvido.</p></div></article>
-              <article><span>02</span><div><h3>Planejar</h3><p>Definimos a direção e as prioridades antes de partir para a criação.</p></div></article>
-              <article><span>03</span><div><h3>Criar</h3><p>Desenvolvemos, apresentamos e refinamos as soluções junto com você.</p></div></article>
-              <article><span>04</span><div><h3>Colocar em prática</h3><p>Organizamos a entrega e os próximos passos para a marca avançar.</p></div></article>
+            <div className="process-heading">
+              <p className="eyebrow">UM FLUXO, SEM FÓRMULAS PRONTAS</p>
+              <h2>Boas ideias precisam de <em>direção.</em></h2>
+              <p className="process-intro-copy">
+                Cada projeto começa entendendo o que a marca precisa e termina com próximos passos claros.
+                O caminho é construído em conjunto, respeitando seus objetivos, o momento do negócio e o serviço contratado.
+              </p>
+              <div className="process-principle">
+                <span className="process-principle-mark">MD</span>
+                <p><strong>Você participa de cada decisão importante.</strong> Apresentamos a direção, alinhamos expectativas e validamos as entregas antes de avançar.</p>
+              </div>
             </div>
+
+            <div className="process-list">
+              <article className="process-step">
+                <span className="process-number">01</span>
+                <div className="process-step-content">
+                  <div className="process-step-meta">ETAPA 01 <i>／</i> IMERSÃO</div>
+                  <h3>Entender antes de propor</h3>
+                  <p>Conhecemos a empresa, o público, os diferenciais e o momento atual da marca. Também alinhamos o desafio, as expectativas e o que precisa mudar na comunicação.</p>
+                  <div className="process-step-details">
+                    <div><span>O QUE INVESTIGAMOS</span><p>Contexto do negócio, referências, público e objetivos.</p></div>
+                    <div><span>O QUE FICA CLARO</span><p>O problema a resolver e as prioridades do projeto.</p></div>
+                  </div>
+                </div>
+              </article>
+
+              <article className="process-step">
+                <span className="process-number">02</span>
+                <div className="process-step-content">
+                  <div className="process-step-meta">ETAPA 02 <i>／</i> DIREÇÃO</div>
+                  <h3>Planejar com intenção</h3>
+                  <p>Transformamos o diagnóstico em um caminho de trabalho. Definimos a mensagem, a linguagem, os canais e as ações mais coerentes com o objetivo.</p>
+                  <div className="process-step-details">
+                    <div><span>O QUE DEFINIMOS</span><p>Posicionamento, prioridades, escopo e linha criativa.</p></div>
+                    <div><span>O QUE VOCÊ VALIDA</span><p>A direção do projeto antes de começarmos a produzir.</p></div>
+                  </div>
+                </div>
+              </article>
+
+              <article className="process-step">
+                <span className="process-number">03</span>
+                <div className="process-step-content">
+                  <div className="process-step-meta">ETAPA 03 <i>／</i> DESENVOLVIMENTO</div>
+                  <h3>Criar, apresentar e refinar</h3>
+                  <p>Desenvolvemos as peças, conteúdos e soluções previstas no projeto. Você acompanha as apresentações, compartilha percepções e participa dos ajustes necessários.</p>
+                  <div className="process-step-details">
+                    <div><span>O QUE DESENVOLVEMOS</span><p>Conceitos visuais, materiais, conteúdos ou campanhas.</p></div>
+                    <div><span>O QUE ACONTECE</span><p>Apresentação, feedback e refinamento das entregas.</p></div>
+                  </div>
+                </div>
+              </article>
+
+              <article className="process-step">
+                <span className="process-number">04</span>
+                <div className="process-step-content">
+                  <div className="process-step-meta">ETAPA 04 <i>／</i> IMPLEMENTAÇÃO</div>
+                  <h3>Colocar em prática e evoluir</h3>
+                  <p>Organizamos a entrega final e os próximos passos. Quando o escopo inclui execução ou campanhas, acompanhamos a implementação e identificamos oportunidades de melhoria.</p>
+                  <div className="process-step-details">
+                    <div><span>O QUE ENTREGAMOS</span><p>Materiais finais e orientações para aplicação.</p></div>
+                    <div><span>O QUE VEM DEPOIS</span><p>Próximas ações de acordo com os objetivos do projeto.</p></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div className="process-footer-note">
+            <span>UM PROCESSO COLABORATIVO</span>
+            <p>As etapas se adaptam à necessidade de cada trabalho. O objetivo é o mesmo: decisões bem pensadas e comunicação com propósito.</p>
           </div>
         </section>
 
