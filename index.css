@@ -1046,3 +1046,75 @@ body.motion-ready .is-visible {
   84%, 96% { opacity: 1; transform: translateY(-50%); filter: blur(0); }
   100% { opacity: 0; transform: translateY(calc(-50% - 8px)); }
 }
+
+
+/* Slower intro pacing: let the complete logo own the opening, then explain the studio */
+.intro-story {
+  min-height: 500px;
+  width: min(960px, calc(100% - 44px));
+}
+.intro-emblem {
+  position: relative;
+  width: min(76vw, 480px);
+  margin: 0;
+  animation: intro-logo-hold 4.6s cubic-bezier(.2,.7,.2,1) both;
+}
+.intro-emblem img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.intro-emblem-glint { animation-delay: 1.1s; animation-duration: 1.8s; }
+.intro-copyline-main {
+  top: 50%;
+  gap: 22px;
+  animation: studio-story-reveal 10.2s both;
+}
+.intro-copyline-main .intro-kicker {
+  color: #81788f;
+  font-size: 9px;
+  letter-spacing: .22em;
+}
+.intro-copyline-main h2 {
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1;
+}
+.intro-studio-line {
+  max-width: 620px;
+  margin: 0;
+  color: #3d3450;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+.intro-copyline-main .intro-explain {
+  max-width: 590px;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.intro-copyline-main .intro-pillars { margin-top: 5px; }
+.intro-progress span { animation-duration: 10.15s; }
+@keyframes intro-logo-hold {
+  0% { opacity: 0; transform: translateY(24px) scale(.92); filter: blur(5px); }
+  12%, 36% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  43%, 100% { opacity: 0; transform: translateY(-12px) scale(.98); filter: blur(3px); }
+}
+@keyframes studio-story-reveal {
+  0%, 39% { opacity: 0; transform: translateY(calc(-50% + 24px)); filter: blur(6px); }
+  48%, 94% { opacity: 1; transform: translateY(-50%); filter: blur(0); }
+  100% { opacity: 0; transform: translateY(calc(-50% - 12px)); filter: blur(3px); }
+}
+@media (max-width: 600px) {
+  .intro-story { min-height: 470px; }
+  .intro-emblem { width: min(86vw, 390px); }
+  .intro-copyline-main { gap: 17px; }
+  .intro-copyline-main .intro-kicker { font-size: 7px; letter-spacing: .13em; }
+  .intro-copyline-main h2 { font-size: clamp(40px, 11vw, 54px); }
+  .intro-studio-line { font-size: 16px; max-width: 350px; }
+  .intro-copyline-main .intro-explain { font-size: 12px; max-width: 340px; }
+  .intro-copyline-main .intro-pillars { gap: 9px; font-size: 8px; letter-spacing: .09em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-emblem { opacity: 1; animation: none !important; }
+  .intro-copyline-main { opacity: 1; animation: none !important; transform: translateY(-50%); }
+}
