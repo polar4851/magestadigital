@@ -59,8 +59,6 @@ export default function App() {
       {introVisible && (
         <div className={introLeaving ? 'brand-intro is-leaving' : 'brand-intro'} role="status" aria-label="Apresentando Magestà Digital">
           <div className="intro-grid" aria-hidden="true" />
-          <div className="intro-orbit intro-orbit-a" aria-hidden="true" />
-          <div className="intro-orbit intro-orbit-b" aria-hidden="true" />
           <div className="intro-stage">
             <div className="intro-emblem">
               <span className="intro-emblem-glint" />
@@ -68,8 +66,7 @@ export default function App() {
             </div>
             <div className="intro-wordmark">
               <span className="intro-kicker">ESTÚDIO CRIATIVO · TOCANTINS, BRASIL</span>
-              <strong>MAGESTÀ <i>DIGITAL</i></strong>
-              <span className="intro-tagline">IDEIAS EM MOVIMENTO.</span>
+              <span className="intro-tagline">ESTRATÉGIA · DESIGN · MOVIMENTO</span>
             </div>
           </div>
           <div className="intro-progress" aria-hidden="true"><span /></div>
