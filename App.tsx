@@ -88,7 +88,7 @@ export default function App() {
 
     document.body.classList.add('motion-ready');
     const elements = document.querySelectorAll(
-      '.hero-copy, .hero-art, .intro-content, .intro-signature, .services-intro, .service-item, .process-heading, .process-list article, .contact-inner > *'
+      '.hero-copy, .hero-art, .intro-content, .intro-signature, .services-intro, .service-item, .contact-inner > *'
     );
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
