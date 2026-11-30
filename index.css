@@ -815,7 +815,9 @@ body.motion-ready .is-visible {
 }
 
 .intro-progress {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
   width: min(190px, 24vw);
   height: 2px;
   overflow: hidden;
