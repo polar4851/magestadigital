@@ -63,8 +63,6 @@ img{display:block;max-width:100%}
 .orbit-two{width:72%;height:82%;transform:rotate(38deg);border-color:rgba(22,200,242,.36)}
 .orbit-three{width:100%;height:38%;transform:rotate(55deg);border-color:rgba(130,51,255,.18)}
 .art-core{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#8233FF 0,#8233FF 43%,#16C8F2 100%);box-shadow:0 25px 90px rgba(75,30,150,.3),inset 0 1px 1px rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg)}
-.art-core span{font-family:'Montserrat',sans-serif;font-weight:700;font-size:128px;line-height:.85;color:#fff}
-.art-core small{font-size:7px;letter-spacing:.22em;color:#e7ddff;margin-top:14px}
 .art-caption{position:absolute;font-size:8px;line-height:1.7;letter-spacing:.2em;font-weight:700;color:#746b86}
 .art-caption-top{top:13%;right:1%}
 .art-caption-bottom{bottom:12%;left:5%;color:#16C8F2}
@@ -1409,4 +1407,31 @@ body.motion-ready .is-visible {
   opacity: 1 !important;
   visibility: visible !important;
   transform: none !important;
+}
+
+
+/* Original Magestà symbol inside the orbital core */
+.art-core .art-core-logo {
+  display: block;
+  width: 116px;
+  height: 124px;
+  max-width: 62%;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 900px) {
+  .art-core .art-core-logo {
+    width: 96px;
+    height: 103px;
+  }
+}
+
+@media (max-width: 640px) {
+  .art-core .art-core-logo {
+    width: 82px;
+    height: 88px;
+  }
 }
