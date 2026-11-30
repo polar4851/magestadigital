@@ -19,8 +19,8 @@ export default function App() {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) { setIntroVisible(false); return; }
-    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 5350);
-    const removeTimer = window.setTimeout(() => setIntroVisible(false), 6100);
+    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 10300);
+    const removeTimer = window.setTimeout(() => setIntroVisible(false), 11050);
     return () => { window.clearTimeout(leaveTimer); window.clearTimeout(removeTimer); };
   }, []);
 
@@ -64,17 +64,11 @@ export default function App() {
               <span className="intro-emblem-glint" />
               <img src={logo} alt="" />
             </div>
-            <div className="intro-copyline intro-copyline-one">
+            <div className="intro-copyline intro-copyline-main">
               <span className="intro-kicker">ESTÚDIO CRIATIVO INDEPENDENTE · TOCANTINS, BRASIL</span>
-              <h2>Marcas não precisam<br />parecer <em>iguais.</em></h2>
-            </div>
-            <div className="intro-copyline intro-copyline-two">
-              <p>Somos a Magestà.</p>
-              <h2>Unimos estratégia,<br /><em>design e marketing.</em></h2>
-              <span className="intro-explain">Para construir marcas com identidade, comunicar com clareza e criar conexões que geram valor.</span>
-            </div>
-            <div className="intro-copyline intro-copyline-three">
-              <span className="intro-kicker">DA IDEIA À PRESENÇA</span>
+              <h2>Somos a <em>Magestà.</em></h2>
+              <p className="intro-studio-line">Estratégia, design e marketing para marcas que querem construir uma presença própria.</p>
+              <span className="intro-explain">Pensamos a comunicação de forma completa: entendemos o negócio, definimos a direção e transformamos ideias em experiências visuais e ações com propósito.</span>
               <div className="intro-pillars"><span>ESTRATÉGIA</span><i>×</i><span>CRIAÇÃO</span><i>×</i><span>RESULTADO</span></div>
             </div>
           </div>
