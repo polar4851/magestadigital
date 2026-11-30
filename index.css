@@ -431,3 +431,180 @@ body.motion-ready .is-visible {
     animation: none !important;
   }
 }
+
+
+/* Orbital system v2 — animated energy tracks, rotating scan arcs and comet paths */
+.hero-art { perspective: 900px; }
+.hero-art::before {
+  width: 78%;
+  height: 78%;
+  background: radial-gradient(ellipse, rgba(130,51,255,.18) 0%, rgba(22,200,242,.09) 42%, transparent 72%);
+  filter: blur(12px);
+  animation: nebula-pulse 8s ease-in-out infinite alternate;
+}
+.orbit {
+  border: 1px solid rgba(130,51,255,.2);
+  background: transparent;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from 0deg,
+    transparent 0deg, transparent 205deg,
+    rgba(22,200,242,.08) 224deg,
+    rgba(22,200,242,.9) 248deg,
+    rgba(255,255,255,.95) 255deg,
+    rgba(130,51,255,.65) 267deg,
+    transparent 292deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: orbit-scan 5.5s linear infinite;
+  filter: drop-shadow(0 0 5px rgba(22,200,242,.28));
+  pointer-events: none;
+}
+.orbit::after {
+  content: "";
+  position: absolute;
+  inset: 7px -7px;
+  border: 1px dashed rgba(130,51,255,.2);
+  border-radius: 50%;
+  transform: rotate(-13deg);
+  animation: orbit-dash 38s linear infinite;
+  pointer-events: none;
+}
+.orbit-one {
+  border-color: rgba(130,51,255,.34);
+  animation: orbit-precession-one 19s linear infinite;
+}
+.orbit-two {
+  border-color: rgba(22,200,242,.36);
+  animation: orbit-precession-two 24s linear infinite;
+}
+.orbit-three {
+  border-color: rgba(130,51,255,.25);
+  animation: orbit-precession-three 31s linear infinite;
+}
+.orbit-two::before {
+  background: conic-gradient(from 180deg,
+    transparent 0deg, transparent 190deg,
+    rgba(130,51,255,.08) 215deg,
+    rgba(130,51,255,.9) 244deg,
+    rgba(255,255,255,.9) 251deg,
+    rgba(22,200,242,.75) 263deg,
+    transparent 288deg, transparent 360deg);
+  animation-duration: 7s;
+  filter: drop-shadow(0 0 6px rgba(130,51,255,.35));
+}
+.orbit-three::before {
+  background: conic-gradient(from 80deg,
+    transparent 0deg, transparent 220deg,
+    rgba(22,200,242,.08) 235deg,
+    rgba(22,200,242,.9) 259deg,
+    rgba(255,255,255,.9) 265deg,
+    rgba(130,51,255,.7) 276deg,
+    transparent 300deg, transparent 360deg);
+  animation-duration: 9s;
+}
+.orbit-two::after { inset: 10px -10px; border-color: rgba(22,200,242,.19); animation-duration: 48s; }
+.orbit-three::after { inset: -9px 9px; border-color: rgba(130,51,255,.16); animation-duration: 57s; }
+
+.orbit-runner {
+  animation-timing-function: linear !important;
+  transform-origin: 50% 50%;
+}
+.orbit-runner::before {
+  width: 7px;
+  height: 7px;
+  top: -3px;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(22,200,242,.35), 0 0 10px 4px rgba(22,200,242,.55), 0 0 25px 8px rgba(22,200,242,.2);
+}
+.orbit-runner::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: calc(50% - 34px);
+  width: 34px;
+  height: 2px;
+  border: 0;
+  border-radius: 100%;
+  opacity: .95;
+  transform: rotate(0deg);
+  background: linear-gradient(90deg, transparent, rgba(22,200,242,.08) 35%, rgba(22,200,242,.95));
+  filter: blur(.25px);
+  animation: none;
+}
+.orbit-two .orbit-runner::before {
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(130,51,255,.38), 0 0 11px 4px rgba(130,51,255,.6), 0 0 25px 8px rgba(130,51,255,.22);
+}
+.orbit-two .orbit-runner::after {
+  background: linear-gradient(90deg, transparent, rgba(130,51,255,.08) 35%, rgba(130,51,255,.95));
+}
+.orbit-three .orbit-runner::before {
+  width: 5px; height: 5px;
+  box-shadow: 0 0 0 2px rgba(22,200,242,.3), 0 0 10px 4px rgba(22,200,242,.5);
+}
+.orbit-three .orbit-runner::after { width: 25px; left: calc(50% - 25px); }
+
+.orbit-one .runner-a { animation-duration: 8s; }
+.orbit-one .runner-b { animation-duration: 13s; animation-delay: -5s; }
+.orbit-one .runner-c { animation-duration: 19s; animation-delay: -11s; }
+.orbit-two .runner-a { animation-duration: 11s; animation-direction: reverse; }
+.orbit-two .runner-b { animation-duration: 17s; animation-direction: normal; animation-delay: -7s; }
+.orbit-two .runner-c { animation-duration: 23s; animation-direction: reverse; animation-delay: -15s; }
+.orbit-three .runner-a { animation-duration: 14s; }
+.orbit-three .runner-b { animation-duration: 21s; animation-direction: reverse; animation-delay: -9s; }
+.orbit-three .runner-c { animation-duration: 28s; animation-delay: -18s; }
+
+.art-core {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 0 9px rgba(130,51,255,.045), 0 0 0 22px rgba(22,200,242,.035),
+    0 24px 85px rgba(75,30,150,.34), inset 0 1px 1px rgba(255,255,255,.3);
+}
+.art-core::before, .art-core::after {
+  content: "";
+  position: absolute;
+  inset: -17px;
+  border: 1px solid rgba(22,200,242,.28);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.art-core::before { border-left-color: transparent; border-bottom-color: transparent; animation: core-ring 8s linear infinite; }
+.art-core::after { inset: -28px; border-color: rgba(130,51,255,.22); border-right-color: transparent; border-top-color: transparent; animation: core-ring 12s linear infinite reverse; }
+
+@keyframes orbit-scan { to { transform: rotate(360deg); } }
+@keyframes orbit-dash { to { transform: rotate(347deg); } }
+@keyframes orbit-precession-one {
+  0% { transform: rotate(-28deg) scale(1); }
+  50% { transform: rotate(152deg) scale(1.015); }
+  100% { transform: rotate(332deg) scale(1); }
+}
+@keyframes orbit-precession-two {
+  0% { transform: rotate(38deg) scale(1); }
+  50% { transform: rotate(-142deg) scale(.985); }
+  100% { transform: rotate(-322deg) scale(1); }
+}
+@keyframes orbit-precession-three {
+  0% { transform: rotate(55deg) scale(1); }
+  50% { transform: rotate(235deg) scale(1.02); }
+  100% { transform: rotate(415deg) scale(1); }
+}
+@keyframes core-ring { to { transform: rotate(360deg); } }
+@keyframes nebula-pulse {
+  from { opacity: .55; transform: rotate(-18deg) scale(.92); }
+  to { opacity: 1; transform: rotate(18deg) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art::before, .orbit, .orbit::before, .orbit::after,
+  .orbit-runner, .art-core::before, .art-core::after {
+    animation: none !important;
+  }
+}
