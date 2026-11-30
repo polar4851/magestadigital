@@ -1244,3 +1244,20 @@ body.motion-ready .is-visible {
   .brand-intro .intro-copyline-main,
   .brand-intro .intro-progress span { transition: none !important; animation: none !important; }
 }
+
+
+/* Keep the inactive intro phase out of the layout flow */
+.brand-intro.phase-logo .intro-copyline-main {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(calc(-50% + 12px));
+}
+.brand-intro.phase-logo .intro-copyline-main { transform: translateY(calc(-50% + 12px)); }
+.brand-intro.phase-story .intro-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translateY(-10px);
+}
