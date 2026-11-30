@@ -821,6 +821,7 @@ body.motion-ready .is-visible {
   overflow: hidden;
   border-radius: 2px;
   background: rgba(38,25,62,.1);
+  transform: translateX(-50%);
 }
 
 .intro-progress span {
@@ -831,7 +832,7 @@ body.motion-ready .is-visible {
   background: linear-gradient(90deg, #8233FF, #16C8F2);
   transform: scaleX(0);
   transform-origin: left center;
-  animation: intro-progress-fill 7.42s linear forwards;
+  animation: intro-progress-fill 6.62s linear forwards;
 }
 
 .intro-skip {
