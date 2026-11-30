@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './index.css';
 import logo from './logo.svg';
-import orbitalLogo from './logob.svg';
+import orbitalLogo from './logoc.svg';
 import { ArrowDown, ArrowUpRight, Menu, X, MessageCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER, INSTAGRAM_LINK } from './constants';
 
