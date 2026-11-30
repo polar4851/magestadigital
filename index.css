@@ -165,7 +165,6 @@ img{display:block;max-width:100%}
   .hero h1{font-size:clamp(62px,8vw,82px)}
   .hero-art{height:410px}
   .art-core{width:180px;height:180px}
-  .art-core span{font-size:105px}
   .intro-content{gap:45px}
   .process-layout{gap:45px}
   .footer-main{grid-template-columns:1.2fr .8fr 1fr;gap:35px}
@@ -191,7 +190,6 @@ img{display:block;max-width:100%}
   .primary-link{padding:12px 0}
   .hero-art{height:340px;margin-top:8px}
   .art-core{width:155px;height:155px}
-  .art-core span{font-size:90px}
   .orbit-one{width:94%;height:55%}
   .orbit-two{width:78%;height:88%}
   .orbit-three{width:110%;height:39%}
