@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './index.css';
 import logo from './logo.svg';
 import { ArrowDown, ArrowUpRight, Menu, X, MessageCircle } from 'lucide-react';
-import { WHATSAPP_LINK, INSTAGRAM_LINK } from './constants';
+import { WHATSAPP_NUMBER, INSTAGRAM_LINK } from './constants';
 
 const services = [
   { number: '01', title: 'Estratégia de marca', detail: 'Posicionamento, identidade e direção para sua marca ter uma presença reconhecível.' },
@@ -13,6 +13,7 @@ const services = [
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [introVisible, setIntroVisible] = useState(true);
   const [introLeaving, setIntroLeaving] = useState(false);
 
@@ -37,6 +38,49 @@ export default function App() {
     window.setTimeout(() => setIntroVisible(false), 650);
   };
   const closeMenu = () => setMenuOpen(false);
+  const openContact = () => {
+    setMenuOpen(false);
+    setContactOpen(true);
+  };
+
+  const handleContactSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get('name') || '').trim();
+    const brand = String(formData.get('brand') || '').trim();
+    const service = String(formData.get('service') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    const whatsappMessage = [
+      'Olá! Vim pelo site da Magestà Digital e gostaria de conversar sobre um projeto.',
+      '',
+      `Nome: ${name}`,
+      brand ? `Marca/empresa: ${brand}` : '',
+      `Assunto: ${service}`,
+      message ? `Sobre o projeto: ${message}` : '',
+    ].filter(Boolean).join('\n');
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setContactOpen(false);
+    event.currentTarget.reset();
+  };
+
+  useEffect(() => {
+    if (!contactOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setContactOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [contactOpen]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,7 +174,7 @@ export default function App() {
             <a href="#agencia" onClick={closeMenu}>A agência</a>
             <a href="#servicos" onClick={closeMenu}>Serviços</a>
             <a href="#processo" onClick={closeMenu}>Processo</a>
-            <a className="nav-cta" href={WHATSAPP_LINK} target="_blank" rel="noreferrer" onClick={closeMenu}>Fale com a gente <ArrowUpRight size={16} /></a>
+            <button type="button" className="nav-cta" onClick={openContact}>Fale com a gente <ArrowUpRight size={16} /></button>
           </nav>
         </div>
       </header>
@@ -144,7 +188,7 @@ export default function App() {
               <h1>Ideias que<br />ganham <em>presença.</em></h1>
               <p className="hero-description">Estratégia, marketing e design para marcas que querem ser lembradas pelo que fazem e pela forma como se apresentam.</p>
               <div className="hero-actions">
-                <a className="primary-link" href={WHATSAPP_LINK} target="_blank" rel="noreferrer">Começar um projeto <ArrowUpRight size={18} /></a>
+                <button type="button" className="primary-link" onClick={openContact}>Começar um projeto <ArrowUpRight size={18} /></button>
                 <a className="secondary-link" href="#agencia">Conheça a Magestà <ArrowDown size={16} /></a>
               </div>
             </div>
@@ -220,7 +264,7 @@ export default function App() {
             <h2>Sua marca tem<br />muito a <em>mostrar.</em></h2>
             <div className="contact-bottom">
               <p>Conta para a gente o que você está construindo. Vamos pensar no próximo passo.</p>
-              <a className="contact-link" href={WHATSAPP_LINK} target="_blank" rel="noreferrer">Falar com a Magestà <ArrowUpRight size={20} /></a>
+              <button type="button" className="contact-link" onClick={openContact}>Falar com a Magestà <ArrowUpRight size={20} /></button>
             </div>
           </div>
         </section>
@@ -231,13 +275,76 @@ export default function App() {
           <div className="footer-main">
             <div className="footer-brand"><img src={logo} alt="Magestà Digital" /><p>Estratégia e criação<br />para marcas com presença.</p></div>
             <div className="footer-links"><span>EXPLORE</span><a href="#agencia">A agência</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a></div>
-            <div className="footer-links"><span>CONTATO</span><a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={14} /></a><a href="mailto:magestadigital@gmail.com">magestadigital@gmail.com</a><a href={INSTAGRAM_LINK} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={14} /></a></div>
+            <div className="footer-links"><span>CONTATO</span><button type="button" onClick={openContact}>WhatsApp <ArrowUpRight size={14} /></button><a href="mailto:magestadigital@gmail.com">magestadigital@gmail.com</a><a href={INSTAGRAM_LINK} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={14} /></a></div>
             <div className="footer-note"><span>TOCANTINS · BRASIL</span><strong>Ideias em<br /><em>movimento.</em></strong></div>
           </div>
           <div className="footer-bottom"><span>© {new Date().getFullYear()} MAGESTÀ DIGITAL</span><a href="#inicio">VOLTAR AO INÍCIO ↑</a></div>
         </div>
       </footer>
-      <a className="whatsapp-float" href={WHATSAPP_LINK} target="_blank" rel="noreferrer" aria-label="Fale conosco pelo WhatsApp"><MessageCircle size={21} /></a>
+            {contactOpen && (
+        <div
+          className="contact-modal-backdrop"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setContactOpen(false);
+          }}
+        >
+          <section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+            <div className="contact-modal-head">
+              <div>
+                <p className="eyebrow">VAMOS CONVERSAR?</p>
+                <h2 id="contact-modal-title">Conte um pouco<br />do seu <em>projeto.</em></h2>
+              </div>
+              <button type="button" className="contact-modal-close" onClick={() => setContactOpen(false)} aria-label="Fechar formulário">
+                <X size={20} />
+              </button>
+            </div>
+
+            <p className="contact-modal-intro">
+              Preencha os campos abaixo. Vamos abrir o WhatsApp com essas informações para continuar a conversa.
+            </p>
+
+            <form className="contact-form" onSubmit={handleContactSubmit}>
+              <div className="contact-form-grid">
+                <label className="contact-field">
+                  <span>Seu nome <i>*</i></span>
+                  <input name="name" type="text" placeholder="Como podemos chamar você?" autoComplete="name" required autoFocus />
+                </label>
+
+                <label className="contact-field">
+                  <span>Marca ou empresa</span>
+                  <input name="brand" type="text" placeholder="Nome do negócio (opcional)" autoComplete="organization" />
+                </label>
+
+                <label className="contact-field contact-field-full">
+                  <span>O que você procura? <i>*</i></span>
+                  <select name="service" defaultValue="" required>
+                    <option value="" disabled>Selecione uma opção</option>
+                    <option>Estratégia de marca</option>
+                    <option>Social media</option>
+                    <option>Tráfego pago</option>
+                    <option>Design e criação</option>
+                    <option>Quero orientação</option>
+                  </select>
+                </label>
+
+                <label className="contact-field contact-field-full">
+                  <span>Fale um pouco sobre o que precisa</span>
+                  <textarea name="message" rows={3} placeholder="Conte brevemente sobre sua ideia, necessidade ou objetivo..." />
+                </label>
+              </div>
+
+              <div className="contact-form-footer">
+                <p>Seus dados serão usados apenas para iniciar este atendimento.</p>
+                <button type="submit" className="contact-form-submit">
+                  Continuar no WhatsApp <ArrowUpRight size={17} />
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
+<button type="button" className="whatsapp-float" onClick={openContact} aria-label="Abrir formulário de contato"><MessageCircle size={21} /></button>
     </div>
   );
 }
