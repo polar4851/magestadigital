@@ -281,7 +281,7 @@ export default function App() {
           <div className="footer-bottom"><span>© {new Date().getFullYear()} MAGESTÀ DIGITAL</span><a href="#inicio">VOLTAR AO INÍCIO ↑</a></div>
         </div>
       </footer>
-            {contactOpen && (
+      {contactOpen && (
         <div
           className="contact-modal-backdrop"
           role="presentation"
@@ -289,7 +289,7 @@ export default function App() {
             if (event.target === event.currentTarget) setContactOpen(false);
           }}
         >
-          <section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+          <section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-describedby="contact-modal-description">
             <div className="contact-modal-head">
               <div>
                 <p className="eyebrow">VAMOS CONVERSAR?</p>
@@ -299,23 +299,23 @@ export default function App() {
                 <X size={20} />
               </button>
             </div>
-
-            <p className="contact-modal-intro">
+      
+            <p id="contact-modal-description" className="contact-modal-intro">
               Preencha os campos abaixo. Vamos abrir o WhatsApp com essas informações para continuar a conversa.
             </p>
-
+      
             <form className="contact-form" onSubmit={handleContactSubmit}>
               <div className="contact-form-grid">
                 <label className="contact-field">
                   <span>Seu nome <i>*</i></span>
                   <input name="name" type="text" placeholder="Como podemos chamar você?" autoComplete="name" required autoFocus />
                 </label>
-
+      
                 <label className="contact-field">
                   <span>Marca ou empresa</span>
                   <input name="brand" type="text" placeholder="Nome do negócio (opcional)" autoComplete="organization" />
                 </label>
-
+      
                 <label className="contact-field contact-field-full">
                   <span>O que você procura? <i>*</i></span>
                   <select name="service" defaultValue="" required>
@@ -327,13 +327,13 @@ export default function App() {
                     <option>Quero orientação</option>
                   </select>
                 </label>
-
+      
                 <label className="contact-field contact-field-full">
                   <span>Fale um pouco sobre o que precisa</span>
                   <textarea name="message" rows={3} placeholder="Conte brevemente sobre sua ideia, necessidade ou objetivo..." />
                 </label>
               </div>
-
+      
               <div className="contact-form-footer">
                 <p>Seus dados serão usados apenas para iniciar este atendimento.</p>
                 <button type="submit" className="contact-form-submit">
@@ -344,7 +344,8 @@ export default function App() {
           </section>
         </div>
       )}
-<button type="button" className="whatsapp-float" onClick={openContact} aria-label="Abrir formulário de contato"><MessageCircle size={21} /></button>
+      <button type="button" className="whatsapp-float" onClick={openContact} aria-label="Abrir formulário de contato"><MessageCircle size={21} /></button>
+      
     </div>
   );
 }
