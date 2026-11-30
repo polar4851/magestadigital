@@ -13,6 +13,21 @@ const services = [
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [introVisible, setIntroVisible] = useState(true);
+  const [introLeaving, setIntroLeaving] = useState(false);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) { setIntroVisible(false); return; }
+    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 3200);
+    const removeTimer = window.setTimeout(() => setIntroVisible(false), 3950);
+    return () => { window.clearTimeout(leaveTimer); window.clearTimeout(removeTimer); };
+  }, []);
+
+  const skipIntro = () => {
+    setIntroLeaving(true);
+    window.setTimeout(() => setIntroVisible(false), 650);
+  };
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
@@ -41,6 +56,26 @@ export default function App() {
 
   return (
     <div className="site-shell">
+      {introVisible && (
+        <div className={introLeaving ? 'brand-intro is-leaving' : 'brand-intro'} role="status" aria-label="Apresentando Magestà Digital">
+          <div className="intro-grid" aria-hidden="true" />
+          <div className="intro-orbit intro-orbit-a" aria-hidden="true" />
+          <div className="intro-orbit intro-orbit-b" aria-hidden="true" />
+          <div className="intro-stage">
+            <div className="intro-emblem">
+              <span className="intro-emblem-glint" />
+              <img src={logo} alt="" />
+            </div>
+            <div className="intro-wordmark">
+              <span className="intro-kicker">ESTÚDIO CRIATIVO · TOCANTINS, BRASIL</span>
+              <strong>MAGESTÀ <i>DIGITAL</i></strong>
+              <span className="intro-tagline">IDEIAS EM MOVIMENTO.</span>
+            </div>
+          </div>
+          <div className="intro-progress" aria-hidden="true"><span /></div>
+          <button className="intro-skip" onClick={skipIntro}>PULAR INTRO <span>↗</span></button>
+        </div>
+      )}
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#inicio" aria-label="Magestà Digital, início" onClick={closeMenu}>
