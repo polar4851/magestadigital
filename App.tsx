@@ -72,9 +72,9 @@ export default function App() {
               </div>
             </div>
             <div className="hero-art" aria-label="Composição gráfica da Magestà Digital">
-              <div className="orbit orbit-one" />
-              <div className="orbit orbit-two" />
-              <div className="orbit orbit-three" />
+              <div className="orbit orbit-one"><span className="orbit-runner" /></div>
+              <div className="orbit orbit-two"><span className="orbit-runner" /></div>
+              <div className="orbit orbit-three"><span className="orbit-runner" /></div>
               <div className="art-core"><span>M</span><small>IDEIAS EM MOVIMENTO</small></div>
               <div className="art-caption art-caption-top">ESTRATÉGIA<br />+ CRIATIVIDADE</div>
               <div className="art-caption art-caption-bottom">MD / 2026</div>
