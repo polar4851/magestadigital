@@ -15,15 +15,21 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [introVisible, setIntroVisible] = useState(true);
   const [introLeaving, setIntroLeaving] = useState(false);
-  const [introPhase, setIntroPhase] = useState<'logo' | 'story'>('logo');
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) { setIntroVisible(false); return; }
-    const storyTimer = window.setTimeout(() => setIntroPhase('story'), 4500);
-    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 11500);
-    const removeTimer = window.setTimeout(() => setIntroVisible(false), 12250);
-    return () => { window.clearTimeout(storyTimer); window.clearTimeout(leaveTimer); window.clearTimeout(removeTimer); };
+    if (reduceMotion) {
+      setIntroVisible(false);
+      return;
+    }
+
+    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 7500);
+    const removeTimer = window.setTimeout(() => setIntroVisible(false), 8100);
+
+    return () => {
+      window.clearTimeout(leaveTimer);
+      window.clearTimeout(removeTimer);
+    };
   }, []);
 
   const skipIntro = () => {
@@ -59,23 +65,34 @@ export default function App() {
   return (
     <div className="site-shell">
       {introVisible && (
-        <div className={introLeaving ? 'brand-intro is-leaving' : 'brand-intro'} role="status" aria-label="Apresentando Magestà Digital">
-          <div className="intro-grid" aria-hidden="true" />
-          <div className="intro-story">
-            <div className="intro-emblem">
-              <img src={logo} alt="" />
-            </div>
-            <div className="intro-copyline intro-copyline-main">
-              <span className="intro-kicker">ESTÚDIO CRIATIVO INDEPENDENTE · TOCANTINS, BRASIL</span>
-              <h2>Somos a <em>Magestà.</em></h2>
-              <p className="intro-studio-line">Estratégia, design e marketing para marcas que querem construir uma presença própria.</p>
-              <span className="intro-explain">Pensamos a comunicação de forma completa: entendemos o negócio, definimos a direção e transformamos ideias em experiências visuais e ações com propósito.</span>
-              <div className="intro-pillars"><span>ESTRATÉGIA</span><i>×</i><span>CRIAÇÃO</span><i>×</i><span>RESULTADO</span></div>
+        <section
+          className={introLeaving ? 'brand-intro is-leaving' : 'brand-intro'}
+          aria-label="Apresentação da Magestà Digital"
+        >
+          <div className="intro-panel">
+            <img className="intro-logo" src={logo} alt="Magestà Digital" />
+            <span className="intro-kicker">ESTÚDIO CRIATIVO INDEPENDENTE · TOCANTINS, BRASIL</span>
+            <h1 className="intro-title">Estratégia, design e marketing.</h1>
+            <p className="intro-description">
+              A Magestà conecta pensamento estratégico e criação para construir marcas
+              com identidade e uma comunicação que faz sentido para o negócio.
+            </p>
+            <div className="intro-disciplines" aria-label="Áreas de atuação">
+              <span>ESTRATÉGIA DE MARCA</span>
+              <i aria-hidden="true">×</i>
+              <span>CRIAÇÃO</span>
+              <i aria-hidden="true">×</i>
+              <span>MARKETING</span>
             </div>
           </div>
-          <div className="intro-progress" aria-hidden="true"><span /></div>
-          <button className="intro-skip" onClick={skipIntro}>PULAR INTRO <span>↗</span></button>
-        </div>
+
+          <div className="intro-progress" aria-hidden="true">
+            <span />
+          </div>
+          <button className="intro-skip" onClick={skipIntro}>
+            PULAR INTRO <span aria-hidden="true">↗</span>
+          </button>
+        </section>
       )}
       <header className="site-header">
         <div className="header-inner">
