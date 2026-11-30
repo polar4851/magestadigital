@@ -19,8 +19,8 @@ export default function App() {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) { setIntroVisible(false); return; }
-    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 3200);
-    const removeTimer = window.setTimeout(() => setIntroVisible(false), 3950);
+    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 5350);
+    const removeTimer = window.setTimeout(() => setIntroVisible(false), 6100);
     return () => { window.clearTimeout(leaveTimer); window.clearTimeout(removeTimer); };
   }, []);
 
@@ -59,14 +59,23 @@ export default function App() {
       {introVisible && (
         <div className={introLeaving ? 'brand-intro is-leaving' : 'brand-intro'} role="status" aria-label="Apresentando Magestà Digital">
           <div className="intro-grid" aria-hidden="true" />
-          <div className="intro-stage">
+          <div className="intro-story">
             <div className="intro-emblem">
               <span className="intro-emblem-glint" />
               <img src={logo} alt="" />
             </div>
-            <div className="intro-wordmark">
-              <span className="intro-kicker">ESTÚDIO CRIATIVO · TOCANTINS, BRASIL</span>
-              <span className="intro-tagline">ESTRATÉGIA · DESIGN · MOVIMENTO</span>
+            <div className="intro-copyline intro-copyline-one">
+              <span className="intro-kicker">ESTÚDIO CRIATIVO INDEPENDENTE · TOCANTINS, BRASIL</span>
+              <h2>Marcas não precisam<br />parecer <em>iguais.</em></h2>
+            </div>
+            <div className="intro-copyline intro-copyline-two">
+              <p>Somos a Magestà.</p>
+              <h2>Unimos estratégia,<br /><em>design e marketing.</em></h2>
+              <span className="intro-explain">Para construir marcas com identidade, comunicar com clareza e criar conexões que geram valor.</span>
+            </div>
+            <div className="intro-copyline intro-copyline-three">
+              <span className="intro-kicker">DA IDEIA À PRESENÇA</span>
+              <div className="intro-pillars"><span>ESTRATÉGIA</span><i>×</i><span>CRIAÇÃO</span><i>×</i><span>RESULTADO</span></div>
             </div>
           </div>
           <div className="intro-progress" aria-hidden="true"><span /></div>
