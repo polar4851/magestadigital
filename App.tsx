@@ -23,8 +23,8 @@ export default function App() {
       return;
     }
 
-    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 7500);
-    const removeTimer = window.setTimeout(() => setIntroVisible(false), 8100);
+    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 6800);
+    const removeTimer = window.setTimeout(() => setIntroVisible(false), 7420);
 
     return () => {
       window.clearTimeout(leaveTimer);
@@ -69,26 +69,49 @@ export default function App() {
           className={introLeaving ? 'brand-intro is-leaving' : 'brand-intro'}
           aria-label="Apresentação da Magestà Digital"
         >
-          <div className="intro-panel">
-            <img className="intro-logo" src={logo} alt="Magestà Digital" />
-            <span className="intro-kicker">ESTÚDIO CRIATIVO INDEPENDENTE · TOCANTINS, BRASIL</span>
-            <h1 className="intro-title">Estratégia, design e marketing.</h1>
-            <p className="intro-description">
-              A Magestà conecta pensamento estratégico e criação para construir marcas
-              com identidade e uma comunicação que faz sentido para o negócio.
-            </p>
-            <div className="intro-disciplines" aria-label="Áreas de atuação">
-              <span>ESTRATÉGIA DE MARCA</span>
-              <i aria-hidden="true">×</i>
-              <span>CRIAÇÃO</span>
-              <i aria-hidden="true">×</i>
-              <span>MARKETING</span>
+          <div className="intro-frame">
+            <div className="intro-topline">
+              <span className="intro-index">MAGESTÀ DIGITAL <i>／</i> 01</span>
+              <span className="intro-location">TOCANTINS, BRASIL</span>
+            </div>
+
+            <div className="intro-main">
+              <div className="intro-brand">
+                <span className="intro-brand-rule" aria-hidden="true" />
+                <img className="intro-logo" src={logo} alt="Magestà Digital" />
+                <span className="intro-brand-note">ESTÚDIO CRIATIVO INDEPENDENTE</span>
+              </div>
+
+              <div className="intro-message">
+                <p className="intro-kicker">ESTRATÉGIA <i>×</i> DESIGN <i>×</i> MARKETING</p>
+                <h1 className="intro-title">
+                  <span className="intro-title-mask">
+                    <span className="intro-title-line intro-title-line-one">Ideias que ganham</span>
+                  </span>
+                  <span className="intro-title-mask">
+                    <span className="intro-title-line intro-title-line-two"><em>presença.</em></span>
+                  </span>
+                </h1>
+                <p className="intro-description">
+                  Somos um estúdio criativo independente. Unimos pensamento estratégico e criação
+                  para construir marcas com identidade e uma comunicação que tem propósito.
+                </p>
+                <div className="intro-disciplines" aria-label="Áreas de atuação">
+                  <span className="intro-discipline intro-discipline-one">ESTRATÉGIA DE MARCA</span>
+                  <i aria-hidden="true">×</i>
+                  <span className="intro-discipline intro-discipline-two">CRIAÇÃO</span>
+                  <i aria-hidden="true">×</i>
+                  <span className="intro-discipline intro-discipline-three">MARKETING</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="intro-bottom">
+              <span className="intro-bottom-label">COMUNICAÇÃO COM INTENÇÃO.</span>
+              <div className="intro-progress" aria-hidden="true"><span /></div>
             </div>
           </div>
 
-          <div className="intro-progress" aria-hidden="true">
-            <span />
-          </div>
           <button className="intro-skip" onClick={skipIntro}>
             PULAR INTRO <span aria-hidden="true">↗</span>
           </button>
