@@ -1361,7 +1361,7 @@ body.motion-ready .is-visible {
     padding-top: 16px;
   }
 
-  .process-step {
+  .process-list .process-step {
     grid-template-columns: 30px 1fr;
     gap: 12px;
     padding: 22px 0 24px;
@@ -1398,7 +1398,7 @@ body.motion-ready .is-visible {
     font-size: 46px;
   }
 
-  .process-step {
+  .process-list .process-step {
     grid-template-columns: 24px 1fr;
     gap: 9px;
   }
