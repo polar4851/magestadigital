@@ -15,13 +15,15 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [introVisible, setIntroVisible] = useState(true);
   const [introLeaving, setIntroLeaving] = useState(false);
+  const [introPhase, setIntroPhase] = useState<'logo' | 'story'>('logo');
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) { setIntroVisible(false); return; }
-    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 10300);
-    const removeTimer = window.setTimeout(() => setIntroVisible(false), 11050);
-    return () => { window.clearTimeout(leaveTimer); window.clearTimeout(removeTimer); };
+    const storyTimer = window.setTimeout(() => setIntroPhase('story'), 4500);
+    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 11500);
+    const removeTimer = window.setTimeout(() => setIntroVisible(false), 12250);
+    return () => { window.clearTimeout(storyTimer); window.clearTimeout(leaveTimer); window.clearTimeout(removeTimer); };
   }, []);
 
   const skipIntro = () => {
@@ -61,7 +63,6 @@ export default function App() {
           <div className="intro-grid" aria-hidden="true" />
           <div className="intro-story">
             <div className="intro-emblem">
-              <span className="intro-emblem-glint" />
               <img src={logo} alt="" />
             </div>
             <div className="intro-copyline intro-copyline-main">
